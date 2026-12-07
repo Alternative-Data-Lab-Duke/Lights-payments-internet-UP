@@ -1,0 +1,18 @@
+# Large raw inputs: the scripts download or recreate these
+LGD_Districts.parquet
+pulse.zip
+up_smod_2025.tif
+up_districts_lgd.zip
+up_districts_lgd/
+2011-IndiaStateDist-0000.xlsx
+
+# Superseded versions of the combined table (kept locally only)
+up_combined_district_quarter.csv
+up_combined_district_quarter_v2.csv
+
+# System and editor files
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+.windsurf/
