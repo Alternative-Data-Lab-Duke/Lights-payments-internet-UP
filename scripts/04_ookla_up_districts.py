@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 import os, math, urllib.request, duckdb, pandas as pd, geopandas as gpd
 
 BOUNDS_URL = "https://github.com/ramSeraph/indian_admin_boundaries/releases/download/districts/LGD_Districts.parquet"

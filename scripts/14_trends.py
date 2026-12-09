@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 import pandas as pd
 c = pd.read_csv("up_combined_district_quarter_v3.csv")
 q1 = c[c.quarter == 1].copy()          # use Jan-Mar of each year so seasons don't distort the comparison

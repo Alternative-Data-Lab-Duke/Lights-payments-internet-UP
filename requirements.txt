@@ -1,0 +1,8 @@
+pandas
+geopandas
+pyarrow
+duckdb
+openpyxl
+rasterio
+scipy
+matplotlib

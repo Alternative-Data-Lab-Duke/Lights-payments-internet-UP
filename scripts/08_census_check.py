@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 import pandas as pd
 
 # 1. Official Census 2011 population for UP's districts

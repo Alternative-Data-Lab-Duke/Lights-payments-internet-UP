@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 import pandas as pd, numpy as np
 c = pd.read_csv("up_combined_district_quarter_v3.csv")
 

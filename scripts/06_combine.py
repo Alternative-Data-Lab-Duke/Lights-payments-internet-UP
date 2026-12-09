@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 import pandas as pd
 p = pd.read_csv("pulse_up_districts_with_lgd.csv").rename(columns={"lgd_district_code": "lgd_code"})
 n = pd.read_csv("up_ntl_district_quarter.csv")[["lgd_code", "district", "year", "quarter", "ntl_mean", "ntl_sum", "good_nights_mean"]]

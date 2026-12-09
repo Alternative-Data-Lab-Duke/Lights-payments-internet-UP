@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 import re, pandas as pd, geopandas as gpd
 
 pulse = pd.read_csv("pulse_up_districts.csv")

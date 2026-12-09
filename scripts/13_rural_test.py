@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 import pandas as pd, numpy as np
 o = pd.read_csv("ookla_up_rural_urban.csv")
 # Average over the 4 quarters, weighting each quarter by its number of tests

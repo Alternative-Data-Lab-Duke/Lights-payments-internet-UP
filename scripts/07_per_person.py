@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 import pandas as pd
 pop = pd.read_csv("up_population_ghsl.csv").rename(columns={"sum": "population"})
 print("Population file:", len(pop), "rows |", pop.lgd_code.nunique(), "districts | years", [int(y) for y in sorted(pop.year.unique())])

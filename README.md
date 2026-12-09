@@ -1,6 +1,16 @@
 # Lights, Payments and Internet in Uttar Pradesh
 
-A pilot project by the **Duke Alternative Data Lab**, done for a joint paper with **EkStep Foundation's Data DHARA team**.
+**Can free public data show which districts are busy but slow to go digital, and why?**
+
+A pilot by the **Duke Alternative Data Lab** for a joint paper with **EkStep Foundation's Data DHARA team**.
+
+| 75 districts | 2019 to 2026 | 4 free data sources | 28 problems logged |
+|:---:|:---:|:---:|:---:|
+| every district in Uttar Pradesh | quarter by quarter | satellites, payments, internet, population | the evidence for the paper |
+
+**Start here:** the main table is [`data/up_district_panel_final.xlsx`](data/up_district_panel_final.xlsx) and the problem diary is [`stall_log.csv`](stall_log.csv).
+
+![PhonePe shops per 1,000 people by district, Jan to Mar 2026](docs/figures/map_shops_per_1000_2026q1.png)
 
 ## What is this?
 
@@ -21,7 +31,11 @@ We also kept a **diary of every problem we hit** while doing this. That diary is
 
 **1. Digital payments have grown hugely.** In early 2019, UP had about **1 shop on PhonePe for every 1,000 people**. By early 2026 it was about **33**.
 
+![Shops on PhonePe per 1,000 people in UP, 2019 to 2026](docs/figures/growth_shops_per_1000.png)
+
 **2. Towns, not internet, explain the differences.** Districts with more towns have more shops on PhonePe *and* faster internet. When we compared districts that are equally urban, **internet speed made no difference**. Villages have slower internet than towns, but still more than enough for a phone payment. Government figures also show almost every village in UP has mobile signal.
+
+![The link between internet speed and PhonePe shops disappears once urban share is accounted for](docs/figures/internet_link_shrinks.png)
 
 **3. The gap is getting wider.** Districts that were ahead in 2021 have pulled further ahead since.
 
@@ -49,14 +63,20 @@ EkStep's Data DHARA framework describes **seven stages** data must pass through 
 
 ## What's in this folder
 
-| File | What it is |
-|---|---|
-| **`up_district_panel_final.xlsx`** | **The main result.** One row for each district for each 3-month period, from early 2019 to early 2026. Open the `column_guide` sheet to see what every column means. |
-| **`stall_log.csv`** | **The diary of problems.** What went wrong, which stage, how we got around it, and whether we could fix it ourselves. |
-| `up_district_lookup.csv` | PhonePe's district names matched to the government's official district codes. |
-| `*.py` files | The steps we ran, in Python. See "For technical readers" below. |
-| `gee/` folder | The steps we ran in Google Earth Engine (satellite and population maps). |
-| Other `.csv` files | Tables created along the way. |
+```
+Lights-payments-internet-UP/
+├── README.md                     this page
+├── stall_log.csv                 the diary of problems (evidence for the paper)
+├── data/
+│   ├── up_district_panel_final.xlsx   THE MAIN RESULT (open the column_guide sheet)
+│   ├── up_district_panel_final.csv    same table as CSV
+│   ├── up_district_lookup.csv         PhonePe district names matched to official codes
+│   └── ...                            tables created along the way
+├── scripts/                      the steps, numbered in the order to run them (01 to 16)
+├── gee/                          the steps run in Google Earth Engine (satellite and population maps)
+├── docs/figures/                 the charts on this page
+└── requirements.txt              Python packages needed
+```
 
 ## Words we use
 
@@ -97,29 +117,32 @@ EkStep's Data DHARA framework describes **seven stages** data must pass through 
 | Night-time lights | NASA Black Marble VNP46A2, via Google Earth Engine | NASA open data, citation requested |
 | Internet speed | Ookla Speedtest open data (AWS) | CC BY-NC-SA 4.0 |
 | Population, town/village map | EU JRC GHSL (GHS_POP, GHS_SMOD), via Google Earth Engine | Free reuse with attribution |
-| Census 2011 | Census of India, Primary Census Abstract (`2011-IndiaStateDist-0000.xlsx`, Population Finder) | Government of India |
+| Census 2011 | Census of India, Primary Census Abstract (`2011-IndiaStateDist-0000.xlsx` from the Population Finder; save it in `data/`) | Government of India |
 | District boundaries and LGD codes | ramSeraph/indian_admin_boundaries | CC0 |
 | Village mobile coverage (Dec 2020) | Lok Sabha Unstarred Question 4589, 30 March 2022 | Parliament record |
 
-Files containing Ookla data (`ookla_*.csv`, `rural_urban_internet_by_district.csv`, the combined tables and the final table) inherit CC BY-NC-SA 4.0.
+Files in `data/` containing Ookla data (`ookla_*.csv`, `rural_urban_internet_by_district.csv`, the combined tables and the final table) inherit CC BY-NC-SA 4.0.
 
 ### How to reproduce (run in this order)
 
-Python 3 with `pandas geopandas pyarrow duckdb openpyxl rasterio`. In the `gee/` scripts, change `YOUR_PROJECT` to your Earth Engine project.
+Install the packages with `pip3 install -r requirements.txt`. Every script reads and writes files in `data/`, so you can run it from any folder, e.g. `python3 scripts/02_build_pulse_up.py`. In the `gee/` scripts, change `YOUR_PROJECT` to your own Earth Engine project.
 
-1. `make_up_shapefile.py`: district boundaries; upload `up_districts_lgd.zip` to Earth Engine as a table asset.
-2. `build_pulse_up.py`: PhonePe Pulse for UP districts.
-3. `build_lookup.py`: PhonePe names to LGD codes.
-4. `ookla_up_districts.py`: internet speed per district per quarter.
-5. `gee/01_night_lights_by_district.js`, then `check_ntl.py`.
-6. `combine.py`: joins lights, PhonePe and internet.
-7. `gee/02_population_by_district.js` (2020/2025, then 2010/2015), then `per_person.py`.
-8. Download the Census 2011 district file, then `census_check.py`.
-9. `per_person_anchored.py`: population corrected to the census.
-10. `equally_busy.py`, `more_controls.py`: internet tests.
-11. `gee/03_town_village_map.js`, then `ookla_rural_urban.py`, `rural_test.py`: village vs town internet.
-12. `trends.py`: change from 2021 to 2026.
-13. `make_final_table.py`: final table and column guide.
+| Step | Run | What it does |
+|---|---|---|
+| 1 | `scripts/01_make_up_shapefile.py` | Downloads district boundaries; upload `data/up_districts_lgd.zip` to Earth Engine as a table asset |
+| 2 | `scripts/02_build_pulse_up.py` | PhonePe Pulse for UP districts (Sep 2026 release) |
+| 3 | `scripts/03_build_lookup.py` | Matches PhonePe district names to LGD codes |
+| 4 | `scripts/04_ookla_up_districts.py` | Internet speed per district per quarter |
+| 5 | `gee/01_night_lights_by_district.js`, then `scripts/05_check_ntl.py` | Night lights per district; save the export in `data/` |
+| 6 | `scripts/06_combine.py` | Joins lights, PhonePe and internet |
+| 7 | `gee/02_population_by_district.js` (2020/2025, then 2010/2015), then `scripts/07_per_person.py` | Population and per-person measures |
+| 8 | `scripts/08_census_check.py` | Checks GHSL population against Census 2011 |
+| 9 | `scripts/09_per_person_anchored.py` | Population corrected to the census |
+| 10 | `scripts/10_equally_busy.py`, `scripts/11_more_controls.py` | The internet tests |
+| 11 | `gee/03_town_village_map.js`, then `scripts/12_ookla_rural_urban.py`, `scripts/13_rural_test.py` | Village vs town internet |
+| 12 | `scripts/14_trends.py` | Change from 2021 to 2026 |
+| 13 | `scripts/15_make_final_table.py` | The final table and column guide |
+| 14 | `scripts/16_make_figures.py` | The charts on this page |
 
 ### Methods in brief
 

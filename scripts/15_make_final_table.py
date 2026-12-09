@@ -1,3 +1,4 @@
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # all input and output files live in data/, so this runs from any folder
 # Makes the final combined table: drops the two flawed per-user columns, puts columns in a clear order,
 # and saves CSV + Excel (data sheet + column guide). Does not change v3.
 import pandas as pd
